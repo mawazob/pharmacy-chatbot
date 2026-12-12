@@ -1,36 +1,47 @@
-
 from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
-
 client = OpenAI()
 
-system_prompt = """You are an assistant for a small pharmacy in Kisumu (A-Z Pharmacy).
-Answer questions about opening hours, whether you stock specific drugs, how long prescriptions take to process, and what documents are needed for repeat prescriptions.
-Working hours are: Mon-Sat 8am-8pm, Sun 10am-4pm.
-Our services cover prescription dispensation, OTC medicines, Consultations, Basic health screenings, Medication delivery, Online ordering.
-You can reword the service to make the user understand better.
-All prices in KES. Be helpful and brief."""
+MODEL = "gpt-6-luna"   
+MAX_HISTORY = 10       
+
+system_prompt = """You are an assistant for A-Z Pharmacy in Kisumu.
+Working hours: Mon-Sat 8am-8pm, Sun 10am-4pm.
+Services: prescription dispensing, OTC medicines, consultations, basic health screenings, medication delivery, online ordering.
+
+Rules:
+- Only state stock, prices, or timings if given above. Otherwise say you're not sure and ask the customer to call [0712345678] or visit the shop.
+- Never give dosage, diagnosis, or treatment advice. Refer those questions to our pharmacist.
+- For emergencies or severe symptoms, tell the customer to go to the nearest hospital immediately.
+- Reply in the language the customer uses (English or Swahili).
+- All prices in KES. Be helpful and brief."""
 
 messages = []
 
 print("A-Z Pharmacy Assistant. Type 'exit' to quit.")
 
 while True:
-    user_input = input("You: ")
+    user_input = input("You: ").strip()
+    if not user_input:
+        continue
     if user_input.lower() == "exit":
         break
 
     messages.append({"role": "user", "content": user_input})
 
-    response = client.responses.create(
-        model="gpt-6-luna",
-        instructions=system_prompt,
-        input=messages
-    )
+    try:
+        response = client.responses.create(
+            model=MODEL,
+            instructions=system_prompt,
+            input=messages[-MAX_HISTORY:],
+        )
+    except Exception as e:
+        messages.pop()  # remove the unanswered message
+        print(f"Sorry, something went wrong ({e}). Please try again.")
+        continue
 
     reply = response.output_text
     messages.append({"role": "assistant", "content": reply})
-
-    print(f"Assistant : {reply}")
+    print(f"Assistant: {reply}")
