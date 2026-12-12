@@ -1,0 +1,35 @@
+name,category,strength,form,price_kes,quantity,requires_prescription
+Paracetamol,Pain relief,500mg,Tablets (strip of 10),30,120,no
+Ibuprofen,Pain relief,400mg,Tablets (strip of 10),50,80,no
+Diclofenac gel,Pain relief,1%,Gel 30g,250,25,no
+Diclofenac,Pain relief,50mg,Tablets (strip of 10),80,60,yes
+Amoxicillin,Antibiotic,500mg,Capsules (strip of 10),150,70,yes
+Azithromycin,Antibiotic,500mg,Tablets (strip of 3),300,0,yes
+Ciprofloxacin,Antibiotic,500mg,Tablets (strip of 10),200,40,yes
+Metronidazole,Antibiotic,400mg,Tablets (strip of 10),100,55,yes
+Fluconazole,Antifungal,150mg,Capsule (single),200,30,yes
+Artemether/Lumefantrine (Coartem),Antimalarial,20/120mg,Tablets (pack of 24),350,45,yes
+Albendazole,Dewormer,400mg,Tablet (single),80,50,no
+Cetirizine,Allergy,10mg,Tablets (strip of 10),70,90,no
+Loratadine,Allergy,10mg,Tablets (strip of 10),90,0,no
+Salbutamol inhaler,Respiratory,100mcg,Inhaler (200 doses),600,12,yes
+Cough syrup (adult),Cough and cold,100ml,Syrup,280,35,no
+Loperamide,Digestive,2mg,Capsules (strip of 6),90,40,no
+Oral rehydration salts (ORS),Digestive,,Sachet,40,150,no
+Omeprazole,Digestive,20mg,Capsules (strip of 10),150,65,no
+Antacid (Gaviscon),Digestive,,Liquid 150ml,450,18,no
+Metformin,Diabetes,500mg,Tablets (strip of 10),120,100,yes
+Amlodipine,Blood pressure,5mg,Tablets (strip of 10),150,85,yes
+Losartan,Blood pressure,50mg,Tablets (strip of 10),200,0,yes
+Vitamin C,Supplements,500mg,Tablets (tub of 30),350,60,no
+Zinc,Supplements,20mg,Tablets (strip of 10),100,70,no
+Folic acid,Supplements,5mg,Tablets (strip of 10),60,90,no
+Ferrous sulphate,Supplements,200mg,Tablets (strip of 10),70,75,no
+Multivitamin,Supplements,,Tablets (tub of 30),600,22,no
+Povidone iodine,First aid,10%,Solution 100ml,180,30,no
+Plasters,First aid,,Box of 20,120,50,no
+Hand sanitizer,Hygiene,,Bottle 100ml,150,40,no
+Pregnancy test kit,Testing,,Single kit,100,60,no
+Glucose test strips,Testing,,Box of 50,1500,10,no
+Digital thermometer,Devices,,Single,500,15,no
+Condoms,Family planning,,Pack of 3,100,200,no
